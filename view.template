@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fafafa">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>BroCode ⚽ Football this week?</title>
+<meta name="description" content="Tap the days you’re in. See who can play before sunset.">
+<meta property="og:title" content="BroCode ⚽ Football this week?">
+<meta property="og:description" content="Vote for the days you can play.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.89em' font-size='90'%3E⚽%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:#16161c;background:#f6f6f9;--gray:#676770;--accent:#5852e8;--soft:#efeff4;--line:#e7e7ed;color-scheme:light}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 12px}
+button,input,select{font:inherit;color:inherit}
+button,a{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{border:0;background:none;padding:0;font-weight:600}
+button:disabled{cursor:default;opacity:.5}
+button:not(:disabled):active{transform:scale(.985)}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #8376fc;outline-offset:3px}
+h1,h2,p{margin:0}
+main{background:#fff;width:min(100%,455px);border:1px solid var(--line);border-radius:28px;padding:25px 25px 22px;box-shadow:0 12px 45px #28234a0a}
+.row,header,.identity,.option,.counts,.tools,.result,.check,.ctrl,.nickname,.info,.brand,.details,.link{display:flex;align-items:center;gap:10px}
+.row,header,.info{justify-content:space-between}
+header{padding-bottom:19px;border-bottom:1px solid var(--line)}
+.brand{gap:11px}
+.avatar{width:46px;height:46px;border-radius:50%;padding:2.5px;background:linear-gradient(40deg,#ffb801 10%,#ff375a 45%,#b400f7 77%,#595df8);flex-shrink:0}
+.ball{background:white;display:grid;place-items:center;border-radius:50%;height:100%;width:100%;font-size:26px;line-height:1}
+.word{font-size:1.22rem;font-weight:800;letter-spacing:-.9px}
+.local{font-size:.83rem;color:var(--gray);margin-top:2px}
+svg{width:19px;height:19px;flex:none;stroke-width:1.85;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.share{display:flex;align-items:center;gap:6px;border-radius:999px;background:var(--soft);font-size:.9rem;padding:10px 15px}
+.head{margin:21px 0 5px}
+h1{font-size:1.5rem;letter-spacing:-.95px;font-weight:750;line-height:1.18}
+.forward{height:32px;width:32px;display:grid;place-items:center;border-radius:50%;color:var(--gray);background:#f6f6fa;flex-shrink:0}
+.info{font-size:.91rem;color:var(--gray);margin-bottom:17px}
+.text{color:var(--accent);font-size:.91rem;font-weight:600}
+.info button{padding:5px 0}
+#options{display:grid;gap:8px}
+.option{width:100%;position:relative;text-align:left;border:1.5px solid transparent;border-radius:15px;background:#f1f1f5;min-height:51px;padding:10px 15px 10px 14px;isolation:isolate;overflow:hidden;transition:background .12s,border-color .12s;gap:11px}
+.option .fill{width:var(--fill);height:100%;position:absolute;left:0;top:0;z-index:-1;background:#e1e2ec;transition:width .22s}
+.option[aria-pressed=true]{border-color:#8176fc;background:#f2f1ff}
+.option[aria-pressed=true] .fill{background:#dfdcff}
+.option .check{border:1.7px solid #a5a5b1;border-radius:50%;height:21px;width:21px;flex-shrink:0;justify-content:center;color:transparent}
+.check svg{width:14px;height:14px;stroke-width:3}
+.option[aria-pressed=true] .check{background:var(--accent);border-color:var(--accent);color:white}
+.day{font-size:1rem;font-weight:650;letter-spacing:-.3px}
+.date{font-size:.88rem;font-weight:400;color:#666675;margin-left:-5px}
+.counts{margin-left:auto;gap:5px;font-size:.9rem;color:#5c5c6b;font-variant-numeric:tabular-nums}
+.counts svg{width:16px;height:16px}
+.option[aria-pressed=true] .counts{color:#4840ca}
+.nickname{border-radius:13px;margin-top:17px;border:1px solid #dddde5;padding:0 13px;color:#797988}
+.nickname:focus-within{border-color:var(--accent)}
+input{border:0;outline:none;background:none;height:44px;width:100%;min-width:0;color:#13131c}
+input::placeholder{color:#72727e}
+.tools{justify-content:space-between;margin:11px 0;gap:6px}
+.ctrl{gap:6px;font-size:.9rem;font-weight:500;min-height:38px;color:#52525d;padding:0 6px;border-radius:10px}
+.ctrl .chev{height:13px;width:13px}
+.ctrl[aria-pressed=true]{background:#eeebff;color:#4740c5}
+.ctrl[aria-pressed=true] svg{stroke-width:2}
+.primary{height:48px;border-radius:14px;background:var(--accent);color:white;width:100%;letter-spacing:-.2px;font-weight:650;font-size:1.02rem;display:flex;align-items:center;justify-content:center;gap:8px}
+.primary:hover{background:#4842ce}
+.note{display:none;margin-top:11px;font-size:.9rem;text-align:center;color:var(--gray);line-height:1.4}
+.note.show{display:block}
+.note.error{color:#a1282b}
+.danger{background:#bb3446}
+.danger:hover{background:#97283a}
+#driveDays{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.88rem;color:#60606b}
+#driveDays:not(:empty){margin-bottom:12px}
+#driveDays button{background:var(--soft);border-radius:20px;font-size:.86rem;padding:8px 11px}
+#driveDays button[aria-pressed=true]{background:#e7e5ff;color:#483ac2}
+#summary:not(:empty){margin-top:17px;border-top:1px solid var(--line);padding-top:10px}
+.result{width:100%;text-align:left;padding:8px 0;font-size:.94rem;line-height:1.45}
+.result small,.details small{display:block;font-weight:400;color:var(--gray);font-size:.86rem}
+.result span:first-child{margin-right:auto}
+.tag{font-size:.8rem;background:#f1f1f5;padding:5px 9px;border-radius:999px;color:#555566;white-space:nowrap}
+.tag.best{background:#dcf8eb;color:#116445}
+.tag.backup{background:#fff0d8;color:#904d0c}
+.result svg{width:16px;color:#747485}
+footer{max-width:450px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;color:#777787;gap:5px;margin:17px auto 0;font-size:.8rem;text-align:center}
+footer a{color:inherit;text-decoration:none}
+footer a:hover{text-decoration:underline}
+dialog{border:none;border-radius:23px;width:min(422px,calc(100vw - 26px));max-height:88svh;padding:22px;color:inherit;box-shadow:0 16px 55px #12142b22;overscroll-behavior:contain}
+dialog::backdrop{background:#12122560}
+dialog .row{margin-bottom:17px}
+h2{font-size:1.25rem;letter-spacing:-.6px}
+dialog p{font-size:.94rem;color:#595966;line-height:1.52;margin:8px 0 17px;overflow-wrap:anywhere}
+dialog .detailTitle{font-weight:700}
+dialog .details{flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);padding:12px 0;gap:7px;font-size:.94rem}
+.details b{overflow-wrap:anywhere}
+.details>div{max-width:100%}
+.timetext{display:flex;align-items:center;gap:4px;color:#656575}
+select{border:1px solid var(--line);background:#fafafd;color:#252535;font-weight:600;padding:9px 3px;border-radius:9px;font-size:.88rem}
+dialog .primary{margin-top:13px}
+.link{justify-content:center;color:var(--accent);text-decoration:none;margin:16px 0;font-size:.94rem;font-weight:600}
+dialog small{display:block;color:var(--gray);font-size:.84rem;line-height:1.5}
+.aux{padding:11px 0;color:#636374;font-weight:500;font-size:.9rem}
+@media(max-width:530px){
+ :root{background:white}
+ body{justify-content:flex-start;padding:0 max(18px,5vw) calc(14px + env(safe-area-inset-bottom))}
+ main{border:0;border-radius:0;box-shadow:none;padding:calc(16px + env(safe-area-inset-top)) 0 0}
+ .head{margin-top:17px}header{padding-bottom:15px}
+ .option{min-height:49px}footer{margin-top:15px}
+}
+@media(max-width:370px){
+ .avatar{width:40px;height:40px}.ball{font-size:23px}
+ .local{font-size:.76rem}.share{padding:9px 12px}.share span{display:none}
+ h1{font-size:1.3rem}.ctrl{font-size:.81rem;padding:0 3px}
+ .option{padding:9px 11px;gap:9px}.date{font-size:.8rem}.info{font-size:.86rem}
+ .day{font-size:.94rem}.counts{font-size:.85rem}.brand{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><div class="avatar"><div class="ball" aria-hidden="true">⚽</div></div><div><div class="word">BroCode</div><div class="local">Hattiesburg · <span id="sun">Evenings</span></div></div></div>
+<button class="share" id="share" aria-label="Share poll"><svg viewBox="0 0 24 24"><path d="m21 3-7 18-4-8-8-4Z M10 13 21 3"/></svg><span>Share</span></button>
+</header>
+<div class="row head"><h1 id="title">Football this week?</h1><button id="switch" class="forward" aria-label="Next week" title="Next week"></button></div>
+<div class="info"><span>Pick every day you’re in</span><button id="votes" class="text">View votes</button></div>
+<form id="ballot">
+<div id="options"></div>
+<label class="nickname"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2c0-7 16-7 16 0v2"/></svg><input id="name" maxlength="28" aria-label="Nickname" placeholder="Your nickname" autocomplete="off"></label>
+<div class="tools">
+<button type="button" class="ctrl" id="timing"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg><span id="hours">Until sunset</span><svg class="chev" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
+<button type="button" id="drive" class="ctrl" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 9l2-5h10l2 5M3 17v-5l2-3h14l2 3v5zM6 17v2m12-2v2M6 13h2m8 0h2"/></svg><span>I can drive</span></button>
+</div>
+<div id="driveDays"></div>
+<button class="primary" type="submit" id="submit" disabled>Vote</button>
+<div id="status" role="status" class="note"></div>
+</form>
+<div id="summary"></div>
+</main>
+<footer><span>12+ players · 2–3 cars</span><span>·</span><a id="source" href="https://open-meteo.com/" rel="noreferrer" target="_blank">Sunset by Open-Meteo</a></footer>
+<dialog id="sheet"><div class="row"><h2 id="sheetTitle"></h2><button id="close" class="forward" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><div id="content"></div></dialog>
+<script>
+/* SCRIPT */
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "brocode",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs && wrangler dev --local",
+    "test": "node --test tests/matcher.test.mjs",
+    "test:api": "node --test tests/api.test.mjs",
+    "deploy": "node build.mjs && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.92.0"
+  }
+}

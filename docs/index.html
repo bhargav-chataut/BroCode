@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fafafa">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>BroCode ⚽ Football this week?</title>
+<meta name="description" content="Tap the days you’re in. See who can play before sunset.">
+<meta property="og:title" content="BroCode ⚽ Football this week?">
+<meta property="og:description" content="Vote for the days you can play.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.89em' font-size='90'%3E⚽%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:#16161c;background:#f6f6f9;--gray:#676770;--accent:#5852e8;--soft:#efeff4;--line:#e7e7ed;color-scheme:light}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 12px}
+button,input,select{font:inherit;color:inherit}
+button,a{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{border:0;background:none;padding:0;font-weight:600}
+button:disabled{cursor:default;opacity:.5}
+button:not(:disabled):active{transform:scale(.985)}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #8376fc;outline-offset:3px}
+h1,h2,p{margin:0}
+main{background:#fff;width:min(100%,455px);border:1px solid var(--line);border-radius:28px;padding:25px 25px 22px;box-shadow:0 12px 45px #28234a0a}
+.row,header,.identity,.option,.counts,.tools,.result,.check,.ctrl,.nickname,.info,.brand,.details,.link{display:flex;align-items:center;gap:10px}
+.row,header,.info{justify-content:space-between}
+header{padding-bottom:19px;border-bottom:1px solid var(--line)}
+.brand{gap:11px}
+.avatar{width:46px;height:46px;border-radius:50%;padding:2.5px;background:linear-gradient(40deg,#ffb801 10%,#ff375a 45%,#b400f7 77%,#595df8);flex-shrink:0}
+.ball{background:white;display:grid;place-items:center;border-radius:50%;height:100%;width:100%;font-size:26px;line-height:1}
+.word{font-size:1.22rem;font-weight:800;letter-spacing:-.9px}
+.local{font-size:.83rem;color:var(--gray);margin-top:2px}
+svg{width:19px;height:19px;flex:none;stroke-width:1.85;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.share{display:flex;align-items:center;gap:6px;border-radius:999px;background:var(--soft);font-size:.9rem;padding:10px 15px}
+.head{margin:21px 0 5px}
+h1{font-size:1.5rem;letter-spacing:-.95px;font-weight:750;line-height:1.18}
+.forward{height:32px;width:32px;display:grid;place-items:center;border-radius:50%;color:var(--gray);background:#f6f6fa;flex-shrink:0}
+.info{font-size:.91rem;color:var(--gray);margin-bottom:17px}
+.text{color:var(--accent);font-size:.91rem;font-weight:600}
+.info button{padding:5px 0}
+#options{display:grid;gap:8px}
+.option{width:100%;position:relative;text-align:left;border:1.5px solid transparent;border-radius:15px;background:#f1f1f5;min-height:51px;padding:10px 15px 10px 14px;isolation:isolate;overflow:hidden;transition:background .12s,border-color .12s;gap:11px}
+.option .fill{width:var(--fill);height:100%;position:absolute;left:0;top:0;z-index:-1;background:#e1e2ec;transition:width .22s}
+.option[aria-pressed=true]{border-color:#8176fc;background:#f2f1ff}
+.option[aria-pressed=true] .fill{background:#dfdcff}
+.option .check{border:1.7px solid #a5a5b1;border-radius:50%;height:21px;width:21px;flex-shrink:0;justify-content:center;color:transparent}
+.check svg{width:14px;height:14px;stroke-width:3}
+.option[aria-pressed=true] .check{background:var(--accent);border-color:var(--accent);color:white}
+.day{font-size:1rem;font-weight:650;letter-spacing:-.3px}
+.date{font-size:.88rem;font-weight:400;color:#666675;margin-left:-5px}
+.counts{margin-left:auto;gap:5px;font-size:.9rem;color:#5c5c6b;font-variant-numeric:tabular-nums}
+.counts svg{width:16px;height:16px}
+.option[aria-pressed=true] .counts{color:#4840ca}
+.nickname{border-radius:13px;margin-top:17px;border:1px solid #dddde5;padding:0 13px;color:#797988}
+.nickname:focus-within{border-color:var(--accent)}
+input{border:0;outline:none;background:none;height:44px;width:100%;min-width:0;color:#13131c}
+input::placeholder{color:#72727e}
+.tools{justify-content:space-between;margin:11px 0;gap:6px}
+.ctrl{gap:6px;font-size:.9rem;font-weight:500;min-height:38px;color:#52525d;padding:0 6px;border-radius:10px}
+.ctrl .chev{height:13px;width:13px}
+.ctrl[aria-pressed=true]{background:#eeebff;color:#4740c5}
+.ctrl[aria-pressed=true] svg{stroke-width:2}
+.primary{height:48px;border-radius:14px;background:var(--accent);color:white;width:100%;letter-spacing:-.2px;font-weight:650;font-size:1.02rem;display:flex;align-items:center;justify-content:center;gap:8px}
+.primary:hover{background:#4842ce}
+.note{display:none;margin-top:11px;font-size:.9rem;text-align:center;color:var(--gray);line-height:1.4}
+.note.show{display:block}
+.note.error{color:#a1282b}
+.danger{background:#bb3446}
+.danger:hover{background:#97283a}
+#driveDays{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.88rem;color:#60606b}
+#driveDays:not(:empty){margin-bottom:12px}
+#driveDays button{background:var(--soft);border-radius:20px;font-size:.86rem;padding:8px 11px}
+#driveDays button[aria-pressed=true]{background:#e7e5ff;color:#483ac2}
+#summary:not(:empty){margin-top:17px;border-top:1px solid var(--line);padding-top:10px}
+.result{width:100%;text-align:left;padding:8px 0;font-size:.94rem;line-height:1.45}
+.result small,.details small{display:block;font-weight:400;color:var(--gray);font-size:.86rem}
+.result span:first-child{margin-right:auto}
+.tag{font-size:.8rem;background:#f1f1f5;padding:5px 9px;border-radius:999px;color:#555566;white-space:nowrap}
+.tag.best{background:#dcf8eb;color:#116445}
+.tag.backup{background:#fff0d8;color:#904d0c}
+.result svg{width:16px;color:#747485}
+footer{max-width:450px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;color:#777787;gap:5px;margin:17px auto 0;font-size:.8rem;text-align:center}
+footer a{color:inherit;text-decoration:none}
+footer a:hover{text-decoration:underline}
+dialog{border:none;border-radius:23px;width:min(422px,calc(100vw - 26px));max-height:88svh;padding:22px;color:inherit;box-shadow:0 16px 55px #12142b22;overscroll-behavior:contain}
+dialog::backdrop{background:#12122560}
+dialog .row{margin-bottom:17px}
+h2{font-size:1.25rem;letter-spacing:-.6px}
+dialog p{font-size:.94rem;color:#595966;line-height:1.52;margin:8px 0 17px;overflow-wrap:anywhere}
+dialog .detailTitle{font-weight:700}
+dialog .details{flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);padding:12px 0;gap:7px;font-size:.94rem}
+.details b{overflow-wrap:anywhere}
+.details>div{max-width:100%}
+.timetext{display:flex;align-items:center;gap:4px;color:#656575}
+select{border:1px solid var(--line);background:#fafafd;color:#252535;font-weight:600;padding:9px 3px;border-radius:9px;font-size:.88rem}
+dialog .primary{margin-top:13px}
+.link{justify-content:center;color:var(--accent);text-decoration:none;margin:16px 0;font-size:.94rem;font-weight:600}
+dialog small{display:block;color:var(--gray);font-size:.84rem;line-height:1.5}
+.aux{padding:11px 0;color:#636374;font-weight:500;font-size:.9rem}
+@media(max-width:530px){
+ :root{background:white}
+ body{justify-content:flex-start;padding:0 max(18px,5vw) calc(14px + env(safe-area-inset-bottom))}
+ main{border:0;border-radius:0;box-shadow:none;padding:calc(16px + env(safe-area-inset-top)) 0 0}
+ .head{margin-top:17px}header{padding-bottom:15px}
+ .option{min-height:49px}footer{margin-top:15px}
+}
+@media(max-width:370px){
+ .avatar{width:40px;height:40px}.ball{font-size:23px}
+ .local{font-size:.76rem}.share{padding:9px 12px}.share span{display:none}
+ h1{font-size:1.3rem}.ctrl{font-size:.81rem;padding:0 3px}
+ .option{padding:9px 11px;gap:9px}.date{font-size:.8rem}.info{font-size:.86rem}
+ .day{font-size:.94rem}.counts{font-size:.85rem}.brand{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><div class="avatar"><div class="ball" aria-hidden="true">⚽</div></div><div><div class="word">BroCode</div><div class="local">Hattiesburg · <span id="sun">Evenings</span></div></div></div>
+<button class="share" id="share" aria-label="Share poll"><svg viewBox="0 0 24 24"><path d="m21 3-7 18-4-8-8-4Z M10 13 21 3"/></svg><span>Share</span></button>
+</header>
+<div class="row head"><h1 id="title">Football this week?</h1><button id="switch" class="forward" aria-label="Next week" title="Next week"></button></div>
+<div class="info"><span>Pick every day you’re in</span><button id="votes" class="text">View votes</button></div>
+<form id="ballot">
+<div id="options"></div>
+<label class="nickname"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2c0-7 16-7 16 0v2"/></svg><input id="name" maxlength="28" aria-label="Nickname" placeholder="Your nickname" autocomplete="off"></label>
+<div class="tools">
+<button type="button" class="ctrl" id="timing"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg><span id="hours">Until sunset</span><svg class="chev" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
+<button type="button" id="drive" class="ctrl" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 9l2-5h10l2 5M3 17v-5l2-3h14l2 3v5zM6 17v2m12-2v2M6 13h2m8 0h2"/></svg><span>I can drive</span></button>
+</div>
+<div id="driveDays"></div>
+<button class="primary" type="submit" id="submit" disabled>Vote</button>
+<div id="status" role="status" class="note"></div>
+</form>
+<div id="summary"></div>
+</main>
+<footer><span>12+ players · 2–3 cars</span><span>·</span><a id="source" href="https://open-meteo.com/" rel="noreferrer" target="_blank">Sunset by Open-Meteo</a></footer>
+<dialog id="sheet"><div class="row"><h2 id="sheetTitle"></h2><button id="close" class="forward" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><div id="content"></div></dialog>
+<script>
+'use strict';
+const SUN = 1440;
+const MIN_TIME = 30;
+const ZONE = 'America/Chicago';
+const central = new Intl.DateTimeFormat('en-US', { timeZone: ZONE, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+function clock(when) {
+    const parts = Object.fromEntries(central.formatToParts(when).map(({ type, value }) => [type, value]));
+    return { key: [parts.year, parts.month, parts.day].join('-'), minute: 60 * Number(parts.hour) + Number(parts.minute) };
+}
+function time(value, ampm = true) {
+    if (value === SUN)
+        return 'Sunset';
+    return (Math.floor(value / 60) % 12 || 12) + ':' + String(value % 60).padStart(2, '0') + (ampm ? (value < 720 ? ' AM' : ' PM') : '');
+}
+// NOAA approximation for Hattiesburg, MS. Used immediately, including offline.
+function estimatedSunset(key) {
+    const d = new Date(key + 'T12:00:00Z');
+    const year = d.getUTCFullYear();
+    const y0 = Date.UTC(year, 0, 1);
+    const yLen = (Date.UTC(year + 1, 0, 1) - y0) / 86400000;
+    const g = 2 * Math.PI * ((d.getTime() - y0) / 86400000) / yLen;
+    const cos = Math.cos, sin = Math.sin, rad = Math.PI / 180;
+    const decl = 0.006918 - 0.399912 * cos(g) + 0.070257 * sin(g) - 0.006758 * cos(2 * g) + 0.000907 * sin(2 * g) - 0.002697 * cos(3 * g) + 0.00148 * sin(3 * g);
+    const eq = 229.18 * (0.000075 + 0.001868 * cos(g) - 0.032077 * sin(g) - 0.014615 * cos(2 * g) - 0.040849 * sin(2 * g));
+    const lat = 31.3271 * rad;
+    const angle = Math.acos((cos(90.833 * rad) - sin(lat) * sin(decl)) / (cos(lat) * cos(decl))) / rad;
+    const utc = 720 + 4 * (89.2903 + angle) - eq;
+    return clock(new Date(Date.parse(key + 'T00:00:00Z') + Math.round(utc) * 60000)).minute;
+}
+function weekStart(now) {
+    const { key, minute } = clock(now);
+    const d = new Date(key + 'T12:00:00Z');
+    const day = (d.getUTCDay() + 6) % 7;
+    d.setUTCDate(d.getUTCDate() - day + (day === 6 && minute > estimatedSunset(key) - 35 ? 7 : 0));
+    return d.toISOString().slice(0, 10);
+}
+function offset(key, n) {
+    return new Date(Date.parse(key + 'T12:00:00Z') + n * 86400000).toISOString().slice(0, 10);
+}
+function buildDays(now, sunsets = {}, week = weekStart(now)) {
+    const current = clock(now);
+    const days = [];
+    for (let i = 0; i < 7; i++) {
+        const key = offset(week, i);
+        const date = new Date(key + 'T12:00:00Z');
+        const set = sunsets[key] || estimatedSunset(key);
+        const earliest = key < current.key ? 1440 : key === current.key ? Math.max(720, Math.ceil((current.minute + 1) / 15) * 15) : 720;
+        days.push({ key, index: date.getUTCDay(), weekday: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][date.getUTCDay()], date: String(date.getUTCDate()), month: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][date.getUTCMonth()], set, earliest });
+    }
+    return days;
+}
+function usual(set) {
+    return [Math.max(900, Math.floor((set - 165) / 30) * 30), SUN];
+}
+function span(range, day) {
+    return [Math.max(day.earliest, range[0]), Math.min(day.set - 5, range[1])];
+}
+const QUORUM = 12;
+const BACKUP = 8;
+const CARS = 2;
+function tier(m) {
+    if (m.drivers.length < CARS)
+        return 0;
+    if (m.names.length >= QUORUM)
+        return 2;
+    return m.names.length >= BACKUP ? 1 : 0;
+}
+function compare(a, b) {
+    const level = tier(b) - tier(a);
+    if (level)
+        return level;
+    // At the target, favor three cars. Extra vehicles beyond three do not
+    // outweigh a bigger group or a longer window.
+    const cars = Math.min(3, b.drivers.length) - Math.min(3, a.drivers.length);
+    const players = b.names.length - a.names.length;
+    return (tier(a) === 2 ? cars || players : players || cars) ||
+        (b.to - b.from) - (a.to - a.from) || a.day.key.localeCompare(b.day.key) || a.from - b.from;
+}
+const GOAL = 2;
+const openDay = (day) => day.earliest + MIN_TIME <= day.set - 5;
+// Look for each day's best group with at least 30 shared minutes.
+// A maximal interval starts at one of the players' arrival times.
+function bestMatches(days, people) {
+    const matches = [];
+    for (const day of days) {
+        const windows = people.flatMap(p => {
+            const range = p.schedule.days[day.key];
+            if (!range)
+                return [];
+            const [start, end] = span(range, day);
+            return end - start >= MIN_TIME ? [{ start, end, name: p.name, driver: !!p.schedule.cars?.includes(day.key) }] : [];
+        });
+        let best;
+        for (const from of new Set(windows.map(w => w.start))) {
+            const group = windows.filter(w => w.start <= from && w.end >= from + MIN_TIME);
+            const to = Math.min(...group.map(w => w.end));
+            const candidate = { day, from, to, names: group.map(w => w.name), drivers: group.filter(w => w.driver).map(w => w.name) };
+            if (!best || compare(candidate, best) < 0)
+                best = candidate;
+        }
+        if (best)
+            matches.push(best);
+    }
+    return matches.sort(compare);
+}
+
+function secret() {
+    return Array.from(crypto.getRandomValues(new Uint8Array(18)), n => n.toString(16).padStart(2, '0')).join('');
+}
+function readDevice(key) {
+    try {
+        return localStorage.getItem('brocode.' + key) || '';
+    }
+    catch {
+        return '';
+    }
+}
+function remember(key, value) {
+    try {
+        localStorage.setItem('brocode.' + key, value);
+        return true;
+    }
+    catch {
+        return false;
+    }
+}
+async function sunsets(today) {
+    const cache = readDevice('sunsets');
+    if (cache)
+        try {
+            const { date, values } = JSON.parse(cache);
+            if (date === today && typeof values?.[today] === 'number')
+                return values;
+        }
+        catch { }
+    // Only public city coordinates are needed. Do not send names, room IDs or device locations.
+    const q = new URLSearchParams({ latitude: '31.3271', longitude: '-89.2903', daily: 'sunset', timezone: ZONE, timeformat: 'unixtime', forecast_days: '16' });
+    const res = await fetch('https://api.open-meteo.com/v1/forecast?' + q, { referrerPolicy: 'no-referrer', credentials: 'omit', signal: AbortSignal.timeout(6000) });
+    if (!res.ok)
+        throw new Error();
+    const daily = (await res.json()).daily;
+    const values = {};
+    for (const v of daily.sunset) {
+        if (!Number.isFinite(v))
+            continue;
+        const { key, minute } = clock(new Date(v * 1000));
+        if (Math.abs(minute - estimatedSunset(key)) <= 12)
+            values[key] = minute;
+    }
+    if (!values[today])
+        throw new Error();
+    remember('sunsets', JSON.stringify({ date: today, values }));
+    return values;
+}
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svg=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
+const check=svg('m5 12 4 4L19 6');
+const forward=svg('m9 6 6 6-6 6');
+const userIcon=svg('M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 20a7 6 0 0 1 14 0m-1-15a4 4 0 0 1 0 7m3 3c2 1 3 3 3 5');
+const names=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const sameHost=['localhost','127.0.0.1'].includes(location.hostname)||location.hostname.endsWith('.workers.dev');
+const demo=location.protocol==='file:';
+let endpoint=sameHost?location.origin+'/vote':'';
+async function getEndpoint(){
+ if(endpoint)return endpoint;
+ const response=await fetch('./server.json',{cache:'no-store',credentials:'omit'});
+ const server=String((await response.json()).worker||'').trim().replace(/\/$/,'');
+ if(!/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/.test(server))throw Error('The Cloudflare vote server is not connected yet.');
+ endpoint=server+'/vote';
+ return endpoint;
+}
+let device=readDevice('edit');
+if(!/^[a-f0-9]{36}$/.test(device))device=secret();
+const persisted=remember('edit',device);
+let now=new Date(),start=weekStart(now),monday=start,solar={},days=[],players=[],matches=[],ranges={},drive=false,exceptions=new Set();
+let pending=false,dirty=false,loaded=false,counter=0,failed=false;
+const myVote=()=>players.find(p=>p.mine);
+const openDays=()=>days.filter(openDay);
+const selected=()=>openDays().filter(d=>ranges[d.key]);
+const driveDates=()=>Object.keys(ranges).filter(d=>drive&&!exceptions.has(d));
+const pollLink=()=>location.origin+location.pathname.replace(/index\.html$/,'');
+function notice(text='',error=false){
+ $('status').textContent=text;
+ $('status').className='note'+(text?' show':'')+(error?' error':'');
+}
+function sheet(title,html){
+ $('sheetTitle').textContent=title;
+ $('content').innerHTML=html;
+ if(!$('sheet').open)$('sheet').showModal();
+}
+function closeSheet(){$('sheet').close()}
+$('close').onclick=closeSheet;
+$('sheet').addEventListener('click',e=>{if(e.target===$('sheet')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeSheet()}});
+function change(){dirty=true;notice();render()}
+function calc(){
+ days=buildDays(now,solar,monday);
+ matches=bestMatches(days,players);
+}
+function render(){
+ calc();
+ const today=clock(now).key;
+ const next=monday!==start;
+ $('sun').textContent='Sunset '+time(solar[today]||estimatedSunset(today));
+ $('source').textContent=solar[today]?'Sunset by Open-Meteo':'Estimated sunset';
+ $('title').textContent=next?'Football next week?':'Football this week?';
+ $('switch').innerHTML=next?svg('m15 6-6 6 6 6'):forward;
+ $('switch').title=next?'This week':'Next week';
+ $('switch').setAttribute('aria-label',$('switch').title);
+ $('switch').disabled=pending;
+ $('votes').textContent=loaded?(players.length+' vote'+(players.length===1?'':'s')):'View votes';
+ const focus=document.activeElement?.dataset?.date;
+ $('options').innerHTML=openDays().map(d=>{
+  const count=players.filter(p=>p.schedule.days[d.key]).length;
+  const percent=players.length?Math.round(100*count/players.length):0;
+  const day=d.key===today?'Today':names[d.index];
+  return '<button type="button" class="option" data-date="'+d.key+'" aria-label="'+day+', '+d.month+' '+d.date+', '+count+' votes" aria-pressed="'+!!ranges[d.key]+'" style="--fill:'+percent+'%"><span class="fill"></span><span class="check">'+check+'</span><span class="day">'+day+'</span><span class="date">'+d.month+' '+d.date+'</span><span class="counts">'+userIcon+count+'</span></button>';
+ }).join('')||'<p>No daylight left this week. Try next week.</p>';
+ if(focus)document.querySelector('[data-date="'+focus+'"]')?.focus({preventScroll:true});
+ const chosen=selected();
+ const base=ranges[chosen[0]?.key]||usual((openDays()[0]||days[0]).set);
+ const diff=chosen.some(d=>ranges[d.key][0]!==base[0]||ranges[d.key][1]!==base[1]);
+ $('hours').textContent=diff?'Custom times':time(base[0]).replace(':00','')+' – '+(base[1]===SUN?'sunset':time(base[1]));
+ $('drive').setAttribute('aria-pressed',String(drive));
+ $('drive').querySelector('span').textContent=drive?'Driving ✓':'I can drive';
+ $('driveDays').innerHTML=drive&&chosen.length>1?'Driving on '+chosen.map(d=>'<button type="button" data-car="'+d.key+'" aria-pressed="'+!exceptions.has(d.key)+'">'+d.weekday+'</button>').join(''):'';
+ $('submit').disabled=pending||(!loaded&&!failed);
+ $('submit').innerHTML=pending?'Saving…':!loaded&&failed?'Retry connection':myVote()&&!dirty?check+' Voted · See results':myVote()?'Update vote':'Vote';
+ $('summary').innerHTML=matches.slice(0,GOAL).map((m,i)=>{
+  const level=tier(m);
+  const label=level===2?'Premium':level===1?'Backup':m.names.length<QUORUM?(QUORUM-m.names.length)+' short':(CARS-m.drivers.length)+' car'+(m.drivers.length===1?'':'s')+' short';
+  return '<button class="result" data-result="'+i+'"><span>'+m.day.weekday+' · '+time(m.from,false)+' – '+time(m.to)+'<small>'+m.names.length+' player'+(m.names.length===1?'':'s')+' · '+m.drivers.length+' car'+(m.drivers.length===1?'':'s')+'</small></span><span class="tag '+(level===2?'best':level===1?'backup':'')+'">'+label+'</span>'+forward+'</button>';
+ }).join('');
+}
+$('options').onclick=e=>{
+ const key=e.target.closest('[data-date]')?.dataset.date;
+ if(pending||!key)return;
+ if(ranges[key]){delete ranges[key];exceptions.delete(key)}
+ else ranges[key]=usual(days.find(d=>d.key===key).set);
+ change();
+};
+$('name').oninput=()=>{dirty=true;notice();$('submit').textContent=myVote()?'Update vote':'Vote'};
+$('drive').onclick=()=>{if(pending)return;drive=!drive;exceptions.clear();change()};
+$('driveDays').onclick=e=>{
+ const key=e.target.closest('[data-car]')?.dataset.car;
+ if(pending||!key)return;
+ if(exceptions.has(key))exceptions.delete(key);else exceptions.add(key);
+ if(!selected().some(d=>!exceptions.has(d.key)))drive=false;
+ change();
+};
+function showTimes(){
+ if(!selected().length){notice('Pick a day first, then set your hours.');return}
+ const draft=structuredClone(ranges);
+ function draw(){
+  const inputs=selected().map(d=>{
+   const [a,b]=draft[d.key];
+   const points=Array.from({length:37},(_,i)=>720+15*i);
+   const make=(list,k,value)=>'<select aria-label="'+d.weekday+(k?' until':' from')+'" data-index="'+k+'" data-key="'+d.key+'">'+list.map(t=>'<option value="'+t+'" '+(value===t?'selected':'')+'>'+time(t)+'</option>').join('')+'</select>';
+   return '<div class="details"><div><b>'+d.weekday+'</b><small>'+time(d.set)+'</small></div><div class="timetext">'+make(points.filter(t=>t<=d.set-5-MIN_TIME||a===t),0,a)+' to '+make([...points.filter(t=>(t>=a+MIN_TIME&&t<=d.set-5)||b===t),SUN],1,b)+'</div></div>';
+  }).join('');
+  sheet('When are you free?','<p>Hattiesburg time. Games finish five minutes before sunset.</p>'+inputs+'<button class="primary" id="apply">Done</button>');
+  $('content').querySelectorAll('select').forEach(el=>el.onchange=()=>{
+   const r=draft[el.dataset.key];r[Number(el.dataset.index)]=Number(el.value);
+   if(r[1]<r[0]+MIN_TIME)r[1]=SUN;
+   draw();
+  });
+  $('apply').onclick=()=>{ranges=draft;closeSheet();change()};
+ }
+ draw();
+}
+$('timing').onclick=showTimes;
+function showResults(i){
+ const m=matches[i];
+ if(!m)return;
+ const left=Math.max(0,QUORUM-m.names.length),cars=Math.max(0,CARS-m.drivers.length);
+ const needed=[left?left+' more player'+(left===1?'':'s'):'',cars?cars+' more car'+(cars===1?'':'s'):''].filter(Boolean).join(' and ');
+ const other=players.filter(p=>p.schedule.days[m.day.key]&&!m.names.includes(p.name));
+ sheet(names[m.day.index]+', '+m.day.month+' '+m.day.date,'<p>'+time(m.from)+' – '+time(m.to)+' · Sunset '+time(m.day.set)+'</p><b>Free together</b><p>'+m.names.map(esc).join(', ')+'</p><b>Driving</b><p>'+(m.drivers.map(esc).join(', ')||'No drivers yet')+'</p>'+(other.length?'<b>Different times</b><p>'+other.map(p=>esc(p.name)).join(', ')+'</p>':'')+'<small>'+(needed?'Need '+needed+' for a premium game.':'Premium game · 12+ players and at least two cars.')+'</small>');
+}
+$('summary').onclick=e=>{const el=e.target.closest('[data-result]');if(el)showResults(+el.dataset.result)};
+function roster(){
+ const rows=players.map(p=>'<div class="details"><div><b>'+esc(p.name)+(p.mine?' (you)':'')+'</b><small>'+days.filter(d=>p.schedule.days[d.key]).map(d=>d.weekday+(p.schedule.cars.includes(d.key)?' 🚙':'')).join(' · ')+'</small></div></div>').join('');
+ sheet('Who’s in?',(rows||'<p>No votes yet. Pick your days to get it started.</p>')+'<p>We pick the two best days with at least 30 minutes together. Aim for 12+ players and 2–3 cars. Eight to eleven with two cars works as a backup.</p>'+(myVote()?'<button class="aux" id="withdraw">Remove my vote</button>':''));
+ if($('withdraw'))$('withdraw').onclick=()=>{
+  sheet('Remove your vote?','<p>Your days and car will come off this week’s poll.</p><button class="primary danger" id="remove">Remove vote</button>');
+  $('remove').onclick=()=>{closeSheet();save(true)};
+ };
+}
+$('votes').onclick=roster;
+$('share').onclick=()=>{
+ if(demo){notice('Local preview only. Sharing becomes available after publishing.');return}
+ const url=pollLink();
+ sheet('Share poll','<label class="nickname"><input aria-label="Poll link" id="url" readonly value="'+esc(url)+'"></label><button class="primary" id="copy">Copy link</button><a class="link" target="_blank" rel="noreferrer" href="https://www.instagram.com/direct/inbox/">Open Instagram DMs</a>'+(navigator.share?'<button class="aux" id="send">Share via another app</button>':'')+'<small>Anyone with the link can see nicknames and votes. Use the same link every week.</small>');
+ $('url').onclick=()=>$('url').select();
+ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('copy').textContent='Copied ✓'}catch{$('url').select();$('copy').textContent=document.execCommand('copy')?'Copied ✓':'Select and copy the link'}};
+ if($('send'))$('send').onclick=()=>navigator.share({title:'BroCode',text:'Football this week? ⚽',url}).catch(()=>{});
+};
+async function api(action){
+ const body={week:monday,key:device,action};
+ if(action==='save'){body.name=$('name').value.trim();body.schedule={days:ranges,cars:driveDates()}}
+ if(demo){
+  const key='preview-'+monday;
+  if(action==='save')remember(key,JSON.stringify([{name:body.name,schedule:body.schedule,mine:true}]));
+  if(action==='remove')remember(key,'[]');
+  return JSON.parse(readDevice(key)||'[]');
+ }
+ const response=await fetch(await getEndpoint(),{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',body:JSON.stringify(body),signal:AbortSignal.timeout(10000)});
+ const result=await response.json();
+ if(!response.ok||!Array.isArray(result.players))throw new Error(result.error||'Couldn’t sync votes.');
+ return result.players;
+}
+function restore(){
+ const p=myVote();
+ ranges=structuredClone(p?.schedule.days||{});
+ drive=!!p?.schedule.cars.length;
+ exceptions=new Set(Object.keys(ranges).filter(k=>!p.schedule.cars.includes(k)));
+ $('name').value=p?.name||readDevice('name');
+ dirty=false;
+}
+function failure(e){return e?.name==='Error'?e.message:'Couldn’t sync. Check your connection and try again.'}
+async function refresh(){
+ if(pending)return;
+ const seq=++counter;
+ try{
+  const data=await api('read');
+  if(seq!==counter)return;
+  players=data;
+  if(!dirty)restore();
+  if(failed)notice();
+  failed=false;loaded=true;render();
+ }catch(e){if(seq===counter){failed=true;notice(failure(e),true);render()}}
+}
+function switchWeek(week){
+ monday=week;players=[];loaded=false;failed=false;dirty=false;
+ restore();notice();render();refresh();
+}
+$('switch').onclick=()=>{
+ const target=monday===start?offset(start,7):start;
+ if(dirty){
+  sheet('Switch weeks?','<p>Your unsaved changes will be lost.</p><button id="discard" class="primary">Switch weeks</button>');
+  $('discard').onclick=()=>{closeSheet();switchWeek(target)};
+ }else switchWeek(target);
+};
+async function save(remove=false){
+ if(pending)return;
+ if(failed&&!loaded){refresh();return}
+ if(!remove&&myVote()&&!dirty){roster();return}
+ if(!remove&&!selected().length){notice('Tap a day you can play.',true);return}
+ if(!remove&&!$('name').value.trim()){notice('Add your nickname first.',true);$('name').focus();return}
+ if(!remove&&selected().some(d=>{const [a,b]=span(ranges[d.key],d);return b-a<MIN_TIME})){notice('Set at least 30 minutes before sunset for each day.',true);showTimes();return}
+ ++counter;pending=true;notice();render();
+ $('name').disabled=true;$('timing').disabled=true;$('votes').disabled=true;
+ try{
+  players=await api(remove?'remove':'save');
+  if(!remove)remember('name',$('name').value.trim());
+  loaded=true;failed=false;restore();
+  notice(remove?'Vote removed.':!persisted?'Keep this tab open to edit your vote.':'');
+ }catch(e){notice(failure(e),true)}
+ finally{pending=false;$('name').disabled=false;$('timing').disabled=false;$('votes').disabled=false;render()}
+}
+$('ballot').onsubmit=e=>{e.preventDefault();save()};
+async function loadSun(){
+ try{solar=await sunsets(clock(now).key)}catch{}
+ render();
+}
+function tick(){
+ if(document.hidden||pending)return;
+ const date=clock(now).key;
+ now=new Date();
+ const newStart=weekStart(now);
+ if(newStart!==start){start=newStart;if(monday!==start){closeSheet();switchWeek(start)}}
+ if(date!==clock(now).key)loadSun();
+ refresh();
+}
+if(demo){$('source').parentElement.textContent='Local preview · Votes stay on this device';$('share').hidden=true;$('share').style.display='none'}
+render();refresh();loadSun();setInterval(tick,30000);document.addEventListener('visibilitychange',tick);
+
+</script>
+</body>
+</html>

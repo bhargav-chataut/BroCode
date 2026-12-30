@@ -1,0 +1,11 @@
+{
+  "name": "brocode-votes",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-04-01",
+  "workers_dev": true,
+  "assets": { "directory": "./docs", "binding": "ASSETS" },
+  "preview_urls": false,
+  "vars": { "POLL_ORIGIN": "https://bhargav-chataut.github.io" },
+  "durable_objects": { "bindings": [{ "name": "POLLS", "class_name": "FootballPoll" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["FootballPoll"] }]
+}
