@@ -102,3 +102,16 @@ export function bestMatches(days, people) {
     }
     return matches.sort(compare);
 }
+
+// Once confirmed, kickoff stays fixed even when availability changes.
+export function attendance(slot, players) {
+    const {date, from, to} = slot;
+    const inTime = players.filter(p => {
+        const hours = p.schedule.days[date];
+        return hours && hours[0] <= from && hours[1] >= to;
+    });
+    return {
+        names: inTime.map(p => p.name),
+        drivers: inTime.filter(p => p.schedule.cars.includes(date)).map(p => p.name)
+    };
+}
