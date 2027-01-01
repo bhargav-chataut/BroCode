@@ -1,31 +1,12 @@
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const svg=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
-const check=svg('m5 12 4 4L19 6');
-const forward=svg('m9 6 6 6-6 6');
-const userIcon=svg('M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 20a7 6 0 0 1 14 0m-1-15a4 4 0 0 1 0 7m3 3c2 1 3 3 3 5');
-const names=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-const sameHost=['localhost','127.0.0.1'].includes(location.hostname)||location.hostname.endsWith('.workers.dev');
-const demo=location.protocol==='file:';
-let endpoint=sameHost?location.origin+'/vote':'';
-async function getEndpoint(){
- if(endpoint)return endpoint;
- const response=await fetch('./server.json',{cache:'no-store',credentials:'omit'});
- const server=String((await response.json()).worker||'').trim().replace(/\/$/,'');
- if(!/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/.test(server))throw Error('The Cloudflare vote server is not connected yet.');
- endpoint=server+'/vote';
- return endpoint;
-}
-let device=readDevice('edit');
-if(!/^[a-f0-9]{36}$/.test(device))device=secret();
-const persisted=remember('edit',device);
+let device=readDevice(editKey);
+if(!codePattern.test(device))device=secret();
+const persisted=!onHome&&(original||validSquad(squadId))&&remember(editKey,device);
 let now=new Date(),start=weekStart(now),monday=start,solar={},days=[],players=[],matches=[],ranges={},drive=false,exceptions=new Set();
 let pending=false,dirty=false,loaded=false,counter=0,failed=false;
 const myVote=()=>players.find(p=>p.mine);
 const openDays=()=>days.filter(openDay);
 const selected=()=>openDays().filter(d=>ranges[d.key]);
 const driveDates=()=>Object.keys(ranges).filter(d=>drive&&!exceptions.has(d));
-const pollLink=()=>location.origin+location.pathname.replace(/index\.html$/,'');
 function notice(text='',error=false){
  $('status').textContent=text;
  $('status').className='note'+(text?' show':'')+(error?' error':'');
@@ -41,7 +22,10 @@ $('sheet').addEventListener('click',e=>{if(e.target===$('sheet')){const r=e.targ
 function change(){dirty=true;notice();render()}
 function calc(){
  days=buildDays(now,solar,monday);
- matches=bestMatches(days,players);
+ const available=days.filter(d=>!games.some(g=>g.date===d.key));
+ // Keep every proposed finish inside both the forecast and the server's daylight estimate.
+ const safeDays=available.map(d=>({...d,set:Math.min(d.set,estimatedSunset(d.key))}));
+ matches=bestMatches(safeDays,players).slice(0,GOAL-games.length);
 }
 function render(){
  calc();
@@ -49,8 +33,9 @@ function render(){
  const next=monday!==start;
  $('sun').textContent='Sunset '+time(solar[today]||estimatedSunset(today));
  $('source').textContent=solar[today]?'Sunset by Open-Meteo':'Estimated sunset';
- $('title').textContent=next?'Football next week?':'Football this week?';
- $('switch').innerHTML=next?svg('m15 6-6 6 6 6'):forward;
+ if(onHome)return;
+ $('title').textContent=next?'Next week':'This week';
+ $('switch').innerHTML=next?svg('m15 6-6 6 6 6')+' This week':'Next week '+forward;
  $('switch').title=next?'This week':'Next week';
  $('switch').setAttribute('aria-label',$('switch').title);
  $('switch').disabled=pending;
@@ -71,11 +56,13 @@ function render(){
  $('drive').querySelector('span').textContent=drive?'Driving ✓':'I can drive';
  $('driveDays').innerHTML=drive&&chosen.length>1?'Driving on '+chosen.map(d=>'<button type="button" data-car="'+d.key+'" aria-pressed="'+!exceptions.has(d.key)+'">'+d.weekday+'</button>').join(''):'';
  $('submit').disabled=pending||(!loaded&&!failed);
- $('submit').innerHTML=pending?'Saving…':!loaded&&failed?'Retry connection':myVote()&&!dirty?check+' Voted · See results':myVote()?'Update vote':'Vote';
- $('summary').innerHTML=matches.slice(0,GOAL).map((m,i)=>{
+ $('submit').innerHTML=pending?'Saving…':!loaded&&failed?'Retry connection':myVote()&&!dirty?check+' Voted · See votes':myVote()?'Update vote':'Vote';
+ drawPlan();
+ const canConfirm = isCaptain && matches.some(m=>tier(m)>0);
+ $('summary').innerHTML=(matches.length?'<div class="label">Best times'+(canConfirm?' · Tap to confirm':'')+'</div>':'')+matches.map((m,i)=>{
   const level=tier(m);
   const label=level===2?'Premium':level===1?'Backup':m.names.length<QUORUM?(QUORUM-m.names.length)+' short':(CARS-m.drivers.length)+' car'+(m.drivers.length===1?'':'s')+' short';
-  return '<button class="result" data-result="'+i+'"><span>'+m.day.weekday+' · '+time(m.from,false)+' – '+time(m.to)+'<small>'+m.names.length+' player'+(m.names.length===1?'':'s')+' · '+m.drivers.length+' car'+(m.drivers.length===1?'':'s')+'</small></span><span class="tag '+(level===2?'best':level===1?'backup':'')+'">'+label+'</span>'+forward+'</button>';
+  return '<button class="result" data-result="'+i+'"><span>'+m.day.weekday+' '+m.day.date+' · '+time(m.from,false)+' – '+time(m.to)+'<small>'+m.names.length+' player'+(m.names.length===1?'':'s')+' · '+m.drivers.length+' car'+(m.drivers.length===1?'':'s')+'</small></span><span class="tag '+(level===2?'best':level===1?'backup':'')+'">'+label+'</span>'+forward+'</button>';
  }).join('');
 }
 $('options').onclick=e=>{
@@ -115,15 +102,67 @@ function showTimes(){
  draw();
 }
 $('timing').onclick=showTimes;
-function showResults(i){
- const m=matches[i];
- if(!m)return;
- const left=Math.max(0,QUORUM-m.names.length),cars=Math.max(0,CARS-m.drivers.length);
- const needed=[left?left+' more player'+(left===1?'':'s'):'',cars?cars+' more car'+(cars===1?'':'s'):''].filter(Boolean).join(' and ');
- const other=players.filter(p=>p.schedule.days[m.day.key]&&!m.names.includes(p.name));
- sheet(names[m.day.index]+', '+m.day.month+' '+m.day.date,'<p>'+time(m.from)+' – '+time(m.to)+' · Sunset '+time(m.day.set)+'</p><b>Free together</b><p>'+m.names.map(esc).join(', ')+'</p><b>Driving</b><p>'+(m.drivers.map(esc).join(', ')||'No drivers yet')+'</p>'+(other.length?'<b>Different times</b><p>'+other.map(p=>esc(p.name)).join(', ')+'</p>':'')+'<small>'+(needed?'Need '+needed+' for a premium game.':'Premium game · 12+ players and at least two cars.')+'</small>');
+function confirmedMatch(g) {
+ const day=days.find(d=>d.key===g.date);
+ return {...g,day,...attendance(g,players)};
 }
-$('summary').onclick=e=>{const el=e.target.closest('[data-result]');if(el)showResults(+el.dataset.result)};
+function drawPlan() {
+ $('squadHelp').hidden = original || !loaded || !!players.length;
+ $('confirmed').innerHTML=games.map((g,i)=>{
+  const m=confirmedMatch(g);
+  const warning=tier(m)===0;
+  return '<button class="result" data-game="'+i+'"><span>'+m.day.weekday+', '+m.day.month+' '+m.day.date+
+   ' · '+time(g.from,false)+' – '+time(g.to)+'<small class="'+(warning?'warn':'')+'">'+
+   m.names.length+' players · '+m.drivers.length+' cars'+(warning?' · Check turnout':'')+
+   '</small></span><span class="tag">Confirmed</span>'+forward+'</button>';
+ }).join('')+(games.length?'<button id="planShare">'+svg('m21 3-7 18-4-8-8-4Z M10 13 21 3')+' Share plan</button>':'');
+}
+$('confirmed').onclick=e=>{
+ if(e.target.closest('#planShare'))return shareSquad(true);
+ const button=e.target.closest('[data-game]');
+ if(button&&!pending)showResults(confirmedMatch(games[+button.dataset.game]),true);
+};
+function showResults(m,confirmed=false){
+ if(!m || pending)return;
+ const other=players.filter(p=>p.schedule.days[m.day.key]&&!m.names.includes(p.name));
+ const slot={date:m.day.key,from:m.from,to:m.to};
+ const eligible=tier(m)>0;
+ let hint=eligible?(tier(m)===2?'Premium game':'Backup game'):'At least 8 players and 2 cars needed at the same time.';
+ if(confirmed)hint=eligible?'Confirmed by the captain.':'Turnout changed. Check with your squad before heading out.';
+ else if(!original && eligible&&!isCaptain)hint+=' · Waiting for the captain to confirm.';
+ const control=!isCaptain?'':confirmed?'<button class="aux" id="cancelGame">Cancel game</button>':
+  eligible?'<button class="primary" id="confirmGame">Confirm game</button>':'';
+ sheet(names[m.day.index]+', '+m.day.month+' '+m.day.date,
+  '<p>'+time(m.from)+' – '+time(m.to)+' · Sunset '+time(m.day.set)+'</p>'+
+  '<b>Free together</b><p>'+(m.names.map(esc).join(', ')||'No one available')+'</p>'+
+  '<b>Driving</b><p>'+(m.drivers.map(esc).join(', ')||'No drivers yet')+'</p>'+
+  (other.length?'<b>Different times</b><p>'+other.map(p=>esc(p.name)).join(', ')+'</p>':'')+
+  '<small>'+hint+'</small>'+control);
+ if($('confirmGame'))$('confirmGame').onclick=()=>decide('confirm',slot);
+ if($('cancelGame'))$('cancelGame').onclick=()=>{
+  sheet('Cancel this game?','<p>'+names[m.day.index]+', '+m.day.month+' '+m.day.date+' at '+time(m.from)+' will no longer be confirmed. Everyone’s votes stay.</p><button id="yesCancel" class="primary danger">Cancel game</button>');
+  $('yesCancel').onclick=()=>decide('cancel',slot);
+ };
+}
+$('summary').onclick=e=>{const el=e.target.closest('[data-result]');if(el)showResults(matches[+el.dataset.result])};
+async function decide(action,slot){
+ if(pending||!isCaptain)return;
+ pending=true;
+ ++counter;
+ closeSheet();
+ render();
+ try{
+  acceptPoll(await api(action,{slot}));
+  notice(action==='confirm'?'Game confirmed for your squad.':'Game cancelled. Votes kept.');
+  drawPlan();
+  if(action==='confirm')$('confirmed').scrollIntoView({block:'nearest'});
+ }catch(err){
+  notice(failure(err),true);
+ }finally{
+  pending=false;
+  render();
+ }
+}
 function roster(){
  const rows=players.map(p=>'<div class="details"><div><b>'+esc(p.name)+(p.mine?' (you)':'')+'</b><small>'+days.filter(d=>p.schedule.days[d.key]).map(d=>d.weekday+(p.schedule.cars.includes(d.key)?' 🚙':'')).join(' · ')+'</small></div></div>').join('');
  sheet('Who’s in?',(rows||'<p>No votes yet. Pick your days to get it started.</p>')+'<p>We pick the two best days with at least 30 minutes together. Aim for 12+ players and 2–3 cars. Eight to eleven with two cars works as a backup.</p>'+(myVote()?'<button class="aux" id="withdraw">Remove my vote</button>':''));
@@ -133,27 +172,14 @@ function roster(){
  };
 }
 $('votes').onclick=roster;
-$('share').onclick=()=>{
- if(demo){notice('Local preview only. Sharing becomes available after publishing.');return}
- const url=pollLink();
- sheet('Share poll','<label class="nickname"><input aria-label="Poll link" id="url" readonly value="'+esc(url)+'"></label><button class="primary" id="copy">Copy link</button><a class="link" target="_blank" rel="noreferrer" href="https://www.instagram.com/direct/inbox/">Open Instagram DMs</a>'+(navigator.share?'<button class="aux" id="send">Share via another app</button>':'')+'<small>Anyone with the link can see nicknames and votes. Use the same link every week.</small>');
- $('url').onclick=()=>$('url').select();
- $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('copy').textContent='Copied ✓'}catch{$('url').select();$('copy').textContent=document.execCommand('copy')?'Copied ✓':'Select and copy the link'}};
- if($('send'))$('send').onclick=()=>navigator.share({title:'BroCode',text:'Football this week? ⚽',url}).catch(()=>{});
-};
-async function api(action){
+async function api(action,options={}){
  const body={week:monday,key:device,action};
- if(action==='save'){body.name=$('name').value.trim();body.schedule={days:ranges,cars:driveDates()}}
- if(demo){
-  const key='preview-'+monday;
-  if(action==='save')remember(key,JSON.stringify([{name:body.name,schedule:body.schedule,mine:true}]));
-  if(action==='remove')remember(key,'[]');
-  return JSON.parse(readDevice(key)||'[]');
+ if(!original){
+  body.id=squadId;
+  if(captainCode)body.captain=captainCode;
  }
- const response=await fetch(await getEndpoint(),{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',body:JSON.stringify(body),signal:AbortSignal.timeout(10000)});
- const result=await response.json();
- if(!response.ok||!Array.isArray(result.players))throw new Error(result.error||'Couldn’t sync votes.');
- return result.players;
+ if(action==='save'){body.name=$('name').value.trim();body.schedule={days:ranges,cars:driveDates()}}
+ return requestPoll({...body,...options});
 }
 function restore(){
  const p=myVote();
@@ -170,14 +196,25 @@ async function refresh(){
  try{
   const data=await api('read');
   if(seq!==counter)return;
-  players=data;
-  if(!dirty)restore();
   if(failed)notice();
-  failed=false;loaded=true;render();
- }catch(e){if(seq===counter){failed=true;notice(failure(e),true);render()}}
+  acceptPoll(data);
+  if(!dirty)restore();
+  render();
+ }catch(e){
+  if(seq!==counter)return;
+  failed=true;
+  notice(failure(e),true);
+  if(firstVisit){
+   $('waitTitle').textContent='Couldn’t open this squad';
+   $('waitMessage').textContent=failure(e);
+   $('retry').hidden=false;
+   $('retry').onclick=refresh;
+  }
+  render();
+ }
 }
 function switchWeek(week){
- monday=week;players=[];loaded=false;failed=false;dirty=false;
+ monday=week;players=[];games=[];loaded=false;failed=false;dirty=false;
  restore();notice();render();refresh();
 }
 $('switch').onclick=()=>{
@@ -197,9 +234,9 @@ async function save(remove=false){
  ++counter;pending=true;notice();render();
  $('name').disabled=true;$('timing').disabled=true;$('votes').disabled=true;
  try{
-  players=await api(remove?'remove':'save');
+  acceptPoll(await api(remove?'remove':'save'));
   if(!remove)remember('name',$('name').value.trim());
-  loaded=true;failed=false;restore();
+  restore();
   notice(remove?'Vote removed.':!persisted?'Keep this tab open to edit your vote.':'');
  }catch(e){notice(failure(e),true)}
  finally{pending=false;$('name').disabled=false;$('timing').disabled=false;$('votes').disabled=false;render()}
@@ -218,5 +255,20 @@ function tick(){
  if(date!==clock(now).key)loadSun();
  refresh();
 }
-if(demo){$('source').parentElement.textContent='Local preview · Votes stay on this device';$('share').hidden=true;$('share').style.display='none'}
-render();refresh();loadSun();setInterval(tick,30000);document.addEventListener('visibilitychange',tick);
+if(onHome){
+ home();
+}else{
+ $('nav').hidden=false;
+ if(!original&&!validSquad(squadId)){
+  $('waitTitle').textContent='Incomplete invite';
+  $('waitMessage').textContent='Ask your squad for the full link.';
+ }else{
+  if(params.get('week')===offset(start,7))monday=params.get('week');
+  refresh();
+  setInterval(tick,30000);
+  document.addEventListener('visibilitychange',tick);
+  window.addEventListener('pageshow',e=>{if(e.persisted)tick()});
+ }
+}
+render();
+loadSun();

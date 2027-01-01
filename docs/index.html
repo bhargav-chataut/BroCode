@@ -9,7 +9,7 @@
 <title>BroCode ⚽ Football this week?</title>
 <meta name="description" content="Tap the days you’re in. See who can play before sunset.">
 <meta property="og:title" content="BroCode ⚽ Football this week?">
-<meta property="og:description" content="Vote for the days you can play.">
+<meta property="og:description" content="Pick your days. Find a time before sunset.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.89em' font-size='90'%3E⚽%3C/text%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
@@ -113,14 +113,103 @@ dialog small{display:block;color:var(--gray);font-size:.84rem;line-height:1.5}
  .day{font-size:.94rem}.counts{font-size:.85rem}.brand{gap:8px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+[hidden]{display:none!important}
+.brand{text-decoration:none;color:inherit}
+#home{padding-top:20px}
+#home h1{font-size:1.85rem;letter-spacing:-1.25px;margin-bottom:7px}
+#home p,#waiting p{font-size:.95rem;line-height:1.45;color:#616171;margin-bottom:20px}
+#home label{font-weight:650;font-size:.88rem}
+#home .nickname{margin:7px 0 11px;border-radius:14px}
+#home input{height:48px}
+#home small{display:block;line-height:1.45;color:var(--gray);margin-top:15px;text-align:center;font-size:.84rem}
+.pitch{display:block;width:100%;height:auto;margin:0 0 20px;border-radius:18px;background:#5146df;stroke:none}
+#recent:not(:empty){margin-bottom:22px}
+#recent a{font-weight:650;text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
+#recent a span{overflow-wrap:anywhere;margin-right:auto}
+#recent svg{color:var(--gray);width:15px}
+#recent a em{font-size:.78rem;color:var(--accent);font-style:normal}
+#recent h2,.label{font-size:.77rem;text-transform:uppercase;color:var(--gray);letter-spacing:.8px;font-weight:700}
+#recent:not(:empty) ~ .pitch{display:none}
+#recent:not(:empty) ~ h1{font-size:1.3rem;letter-spacing:-.7px}
+#original{display:block;text-align:center;margin:16px 0 0;text-decoration:none;font-size:.85rem;color:var(--gray)}
+#waiting{padding:22px 0 0}
+#waiting h2{margin-bottom:9px}
+#squadTitle{font-weight:760;font-size:1.27rem;letter-spacing:-.65px;overflow-wrap:anywhere;line-height:1.25}
+.squadRow{margin:18px 0 14px;align-items:center}
+#captain{border-radius:20px;font-size:.79rem;white-space:nowrap;color:#5148c4;background:#eeedff;padding:7px 11px}
+#captain.guest{color:var(--gray);background:#f6f6fa}
+#poll h1{font-size:1.18rem;letter-spacing:-.5px}
+#poll .head{margin:10px 0 5px}
+#switch{width:auto;padding:6px 9px;gap:1px;display:flex;align-items:center;font-size:.81rem}
+#switch svg{width:15px}
+#squadHelp{margin:13px 0 0;text-align:center;color:var(--gray);font-size:.88rem}
+#squadHelp button{font-size:inherit}
+#confirmed:not(:empty){background:#e8f8ee;border-radius:16px;padding:3px 13px 2px;margin:10px 0 18px;color:#104d37}
+#confirmed .result{padding:11px 0}
+#confirmed .result+.result{border-top:1px solid #c8e8d1}
+#confirmed .result small{color:#355b4b}
+#confirmed .tag{color:#116445;background:white}
+#confirmed .warn{color:#9b4d12}
+#summary .label{margin:4px 0 6px}
+#summary .result{font-size:.91rem}
+#sheetTitle{overflow-wrap:anywhere}
+dialog textarea{width:100%;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:.92rem;padding:13px;color:inherit;resize:none;line-height:1.4;background:#f7f7fa}
+dialog .aux{display:block;margin:3px auto}
+dialog .notice{font-size:.83rem;color:var(--gray);margin:10px 0 0}
+dialog .note{margin:10px 0}
+#code{font-family:monospace;font-size:.88rem}
+#planShare{margin:0 auto 8px;display:flex;gap:6px;align-items:center;font-size:.88rem;color:#116445;min-height:35px}
+#planShare svg{width:16px}
+.bottomNav{text-align:center;margin:15px auto 0}
+.bottomNav a{font-size:.87rem;text-decoration:none;font-weight:600;color:var(--accent)}
+@media(max-width:370px){.result{gap:6px;font-size:.86rem}#summary .result{font-size:.86rem}.result small{font-size:.8rem}.tag{font-size:.75rem;padding:4px 7px}}
 </style>
 </head>
 <body>
 <main>
 <header>
-<div class="brand"><div class="avatar"><div class="ball" aria-hidden="true">⚽</div></div><div><div class="word">BroCode</div><div class="local">Hattiesburg · <span id="sun">Evenings</span></div></div></div>
-<button class="share" id="share" aria-label="Share poll"><svg viewBox="0 0 24 24"><path d="m21 3-7 18-4-8-8-4Z M10 13 21 3"/></svg><span>Share</span></button>
+<a class="brand" href="./" aria-label="BroCode home"><div class="avatar"><div class="ball" aria-hidden="true">⚽</div></div><div><div class="word">BroCode</div><div class="local">Hattiesburg · <span id="sun">Evenings</span></div></div></a>
+<button hidden class="share" id="share" aria-label="Share poll"><svg viewBox="0 0 24 24"><path d="m21 3-7 18-4-8-8-4Z M10 13 21 3"/></svg><span>Share</span></button>
 </header>
+<section id="home" hidden>
+<div id="recent"></div>
+<svg class="pitch" viewBox="0 0 400 130" aria-hidden="true">
+  <rect width="400" height="130" fill="#5547e5"/>
+  <path fill="#5041d8" d="M0 0h80v130H0zM160 0h80v130h-80zM320 0h80v130h-80z"/>
+  <g fill="none" stroke="#fff" stroke-width="2" opacity=".44">
+    <path d="M20 -10v150m360 0V-10M20 26h46v78H20m0-61h15v44H20m360-61h-46v78h46m0-61h-15v44h15M200 0v130"/>
+    <circle cx="200" cy="65" r="41"/><path d="M66 43q25 22 0 44m268-44q-25 22 0 44"/>
+  </g>
+  <path d="M92 89q43-80 103-34t97-8" fill="none" stroke="#c5fa72" stroke-width="3" stroke-dasharray="5 8"/>
+  <path d="M282 48l13-6 2 15" fill="none" stroke="#c5fa72" stroke-width="3.5"/>
+  <g fill="#c5fa72" stroke="#352ca0" stroke-width="2">
+    <circle cx="92" cy="89" r="8"/><circle cx="119" cy="26" r="8"/><circle cx="263" cy="103" r="8"/>
+  </g>
+  <g stroke="#fff" stroke-width="4"><path d="M288 15l11 11m0-11l-11 11M156 93l11 11m0-11l-11 11M232 22l11 11m0-11l-11 11"/></g>
+  <g transform="translate(200,65) rotate(-13)" fill="#1b1837">
+    <circle cy="4" r="28" opacity=".26"/><circle r="27" fill="#fff"/>
+    <path d="M0-10 10-3 6 8H-6L-10-3zM-10-24l10-3 10 3-10 6zM19-18l7 10 1 9-10-7zM-19-18l-7 10-1 9 10-7zM-24 12l11 2 4 11-9-5zM24 12l-11 2-4 11 9-5z"/>
+    <path d="M0-20v12M-18-6l10 3m26-3L8-3M-15 16l10-10m20 10L5 6" stroke="#1b1837" stroke-width="1.7"/>
+  </g>
+</svg>
+<h1 id="homeTitle">Football this week?</h1>
+<p id="intro">Share one link with your squad. Vote on evenings and see when everyone can play.</p>
+<form id="createForm">
+<label for="squadName">Squad name</label>
+<div class="nickname"><input id="squadName" autocomplete="off" placeholder="Hattiesburg FC" maxlength="40" required></div>
+<button class="primary" id="create">Create squad</button>
+<div id="createError" class="note error" role="alert"></div>
+</form>
+<small>Got an invite? Open your squad’s link to vote.</small>
+<a id="original" href="?original=1" hidden>Open the original shared poll</a>
+</section>
+<section id="waiting" aria-live="polite">
+<h2 id="waitTitle">Opening your squad…</h2><p id="waitMessage"></p>
+<button class="text" id="retry" hidden>Try again</button>
+</section>
+<section id="poll" hidden>
+<div class="row squadRow"><div id="squadTitle"></div><button id="captain" type="button">Captain</button></div>
+<div id="confirmed" aria-live="polite"></div>
 <div class="row head"><h1 id="title">Football this week?</h1><button id="switch" class="forward" aria-label="Next week" title="Next week"></button></div>
 <div class="info"><span>Pick every day you’re in</span><button id="votes" class="text">View votes</button></div>
 <form id="ballot">
@@ -135,6 +224,9 @@ dialog small{display:block;color:var(--gray);font-size:.84rem;line-height:1.5}
 <div id="status" role="status" class="note"></div>
 </form>
 <div id="summary"></div>
+<div id="squadHelp" hidden>No votes yet. <button class="text" id="invite">Invite your squad</button></div>
+</section>
+<div id="nav" class="bottomNav" hidden><a href="./">My squads · Create a squad</a></div>
 </main>
 <footer><span>12+ players · 2–3 cars</span><span>·</span><a id="source" href="https://open-meteo.com/" rel="noreferrer" target="_blank">Sunset by Open-Meteo</a></footer>
 <dialog id="sheet"><div class="row"><h2 id="sheetTitle"></h2><button id="close" class="forward" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><div id="content"></div></dialog>
@@ -245,6 +337,19 @@ function bestMatches(days, people) {
     return matches.sort(compare);
 }
 
+// Once confirmed, kickoff stays fixed even when availability changes.
+function attendance(slot, players) {
+    const {date, from, to} = slot;
+    const inTime = players.filter(p => {
+        const hours = p.schedule.days[date];
+        return hours && hours[0] <= from && hours[1] >= to;
+    });
+    return {
+        names: inTime.map(p => p.name),
+        drivers: inTime.filter(p => p.schedule.cars.includes(date)).map(p => p.name)
+    };
+}
+
 function secret() {
     return Array.from(crypto.getRandomValues(new Uint8Array(18)), n => n.toString(16).padStart(2, '0')).join('');
 }
@@ -301,27 +406,207 @@ const check=svg('m5 12 4 4L19 6');
 const forward=svg('m9 6 6 6-6 6');
 const userIcon=svg('M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 20a7 6 0 0 1 14 0m-1-15a4 4 0 0 1 0 7m3 3c2 1 3 3 3 5');
 const names=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-const sameHost=['localhost','127.0.0.1'].includes(location.hostname)||location.hostname.endsWith('.workers.dev');
-const demo=location.protocol==='file:';
-let endpoint=sameHost?location.origin+'/vote':'';
-async function getEndpoint(){
- if(endpoint)return endpoint;
- const response=await fetch('./server.json',{cache:'no-store',credentials:'omit'});
- const server=String((await response.json()).worker||'').trim().replace(/\/$/,'');
- if(!/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/.test(server))throw Error('The Cloudflare vote server is not connected yet.');
- endpoint=server+'/vote';
- return endpoint;
+
+// The permanent invitation identifies a squad. It never contains an edit or captain key.
+const params = new URLSearchParams(location.search);
+const squadId = params.get('s');
+const original = squadId === null && params.get('original') === '1';
+const onHome = squadId === null && !original;
+const validSquad = id => typeof id === 'string' && /^[a-f0-9]{32}$/.test(id);
+const baseURL = location.origin + location.pathname.replace(/index\.html$/,'');
+const pollLink = () => baseURL + (original ? '?original=1' : '?s='+squadId);
+const editKey = original ? 'edit' : 'edit.'+squadId;
+const captainKey = 'captain.'+squadId;
+const codePattern = /^[0-9a-f]{36}$/;
+let captainCode = readDevice(captainKey);
+let isCaptain = false, games = [], squadTitle = '';
+let apiBase = ['localhost','127.0.0.1'].includes(location.hostname) ||
+    location.hostname.endsWith('.workers.dev') ? location.origin : '';
+
+async function requestPoll(body) {
+    if (!apiBase) {
+        const response = await fetch('./server.json',{cache:'no-store',credentials:'omit'});
+        const server = String((await response.json()).worker || '').trim().replace(/\/$/,'');
+        if (!/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/.test(server))
+            throw Error('The vote server is not connected yet.');
+        apiBase = server;
+    }
+    const response = await fetch(apiBase+(original?'/vote':'/squads'), {
+        method:'POST', headers:{'Content-Type':'application/json'}, credentials:'omit',
+        body:JSON.stringify(body), signal:AbortSignal.timeout(10000)
+    });
+    if (!response.headers.get('content-type')?.includes('application/json'))
+        throw Error('Couldn’t reach the vote server. Try again in a minute.');
+    const result = await response.json();
+    if (!response.ok) throw Error(result.error || 'Couldn’t sync votes.');
+    return result;
 }
-let device=readDevice('edit');
-if(!/^[a-f0-9]{36}$/.test(device))device=secret();
-const persisted=remember('edit',device);
+
+function recentSquads() {
+    try {
+        const recent = JSON.parse(readDevice('squads')||'[]');
+        return recent.filter(s => validSquad(s.id) && typeof s.title === 'string');
+    } catch { return []; }
+}
+function addRecent(id,title) {
+    const recent = recentSquads();
+    if (recent[0]?.id === id && recent[0]?.title === title) return;
+    remember('squads',JSON.stringify([{id,title},...recent.filter(s => s.id !== id)].slice(0,12)));
+}
+function home() {
+    $('waiting').hidden = true;
+    $('home').hidden = false;
+    $('original').hidden = !readDevice('edit');
+    const recent = recentSquads();
+    if (recent.length) {
+        $('recent').innerHTML = '<h2>My squads</h2>' + recent.map(s =>
+            '<a href="?s='+s.id+'"><span>'+esc(s.title)+'</span>'+
+            (readDevice('captain.'+s.id)?'<em>Captain</em>':'')+forward+'</a>').join('');
+        $('homeTitle').textContent = 'Start another squad';
+        $('intro').hidden = true;
+    }
+    $('createForm').onsubmit = async e => {
+        e.preventDefault();
+        if ($('create').disabled) return;
+        const title = $('squadName').value.trim();
+        $('createError').classList.remove('show');
+        try {
+            if (!title) throw Error('Give your squad a name.');
+            if (!remember('storage','on'))
+                throw Error('Open this page in your regular browser with site storage on to keep captain access.');
+            $('create').disabled = true;
+            $('create').textContent = 'Creating…';
+            const captain = secret();
+            const result = await requestPoll({action:'create',title,captain});
+            if (!validSquad(result.id)) throw Error('Couldn’t create your squad. Try again.');
+            if (!remember('captain.'+result.id,captain))
+                throw Error('Couldn’t save captain access. Free up browser storage and try again.');
+            addRecent(result.id,result.title);
+            location.assign('?s='+result.id+'&created=1');
+        } catch (error) {
+            $('createError').textContent = failure(error);
+            $('createError').classList.add('show');
+            $('create').disabled = false;
+            $('create').textContent = 'Create squad';
+        }
+    };
+}
+
+let firstVisit = true;
+function acceptPoll(data) {
+    if (!Array.isArray(data.players) || (!original && !data.title)) throw Error('Check your invite link.');
+    players = data.players;
+    games = data.games || [];
+    isCaptain = !!data.isCaptain;
+    squadTitle = original ? 'Original shared poll' : data.title;
+    $('squadTitle').textContent = squadTitle;
+    $('captain').hidden = original;
+    $('captain').textContent = isCaptain ? 'Captain' : 'Squad info';
+    $('captain').className = isCaptain ? '' : 'guest';
+    $('waiting').hidden = true;
+    $('share').hidden = $('poll').hidden = false;
+    loaded = true;
+    failed = false;
+    if (!firstVisit) return;
+    firstVisit = false;
+    document.title = squadTitle+' · BroCode';
+    if (!original) addRecent(squadId,squadTitle);
+    if (params.has('created')) {
+        history.replaceState(null,'',pollLink());
+        if (isCaptain) shareSquad(false,true);
+    }
+}
+
+function wireCopy(button,field,content,success) {
+    const input = $(field);
+    input.value = content;
+    input.onclick = () => input.select();
+    $(button).onclick = async () => {
+        let copied = false;
+        try { await navigator.clipboard.writeText(content); copied = true; }
+        catch {
+            input.focus();
+            input.select();
+            try { copied = document.execCommand('copy'); } catch {}
+        }
+        $(button).textContent = copied ? success : 'Select and copy above';
+    };
+}
+
+function shareSquad(decision=false,created=false) {
+    const url = pollLink();
+    const link = decision ? url+'&week='+monday : url;
+    const title = decision ? 'Share the plan' : created ? 'Squad created' : 'Invite your squad';
+    const lines = games.map(g => {
+        const d = days.find(day => day.key===g.date);
+        return names[d.index]+', '+d.month+' '+d.date+' · '+time(g.from)+' – '+time(g.to);
+    });
+    const msg = decision ? ['⚽ '+squadTitle+' · Game on',...lines,'Hattiesburg time',link].join('\n') : link;
+    sheet(title,'<p><b>'+esc(squadTitle)+'</b><br>'+
+        (decision?'Copy the plan and paste it into your group chat.':'Pin this link in the group chat. Same squad, fresh poll every week.')+'</p>'+
+        (decision?'<textarea id="url" rows="6" readonly aria-label="Game plan"></textarea>':
+        '<label class="nickname"><input aria-label="Squad invite link" id="url" readonly></label>')+
+        '<button class="primary" id="copy">'+(decision?'Copy plan':'Copy link')+'</button>'+
+        '<a class="link" target="_blank" rel="noreferrer" href="https://www.instagram.com/direct/inbox/">Open Instagram DMs</a>'+
+        (navigator.share?'<button class="aux" id="send">Share via another app</button>':'')+
+        '<small>Anyone with this link can vote and see nicknames, availability and games.</small>'+
+        (created?'<p class="notice">You’re captain on this browser. Save your private code from Captain to confirm games on another phone.</p><button class="aux" id="backup">Save captain code</button>':''));
+    wireCopy('copy','url',msg,decision?'Plan copied ✓':'Link copied ✓');
+    if ($('backup')) $('backup').onclick = captainSettings;
+    if ($('send')) $('send').onclick = () => navigator.share({
+        title:squadTitle, text:decision?msg.slice(0,-link.length).trim():squadTitle+' · Football this week?', url:link
+    }).catch(()=>{});
+}
+$('share').onclick = $('invite').onclick = () => shareSquad();
+
+function captainSettings() {
+    if (isCaptain) {
+        sheet('Captain access','<p>Tap a suggested game to confirm it. Your squad will see the kickoff at the top of the poll.</p>'+
+            '<small>Keep this code private. It lets you confirm and cancel games from another browser. Open the invite there, then tap Squad info.</small>'+
+            '<label class="nickname"><input id="code" type="password" readonly aria-label="Private captain code"></label>'+
+            '<button class="primary" id="copyCode">Copy captain code</button>');
+        wireCopy('copyCode','code',captainCode,'Code copied ✓');
+        return;
+    }
+    sheet('Squad info','<p><b>'+esc(squadTitle)+'</b><br>Anyone with the invite can vote. The captain confirms up to two games each week.</p>'+
+        '<button class="primary" id="infoInvite">Invite players</button><button id="restoreCaptain" class="aux">I’m the captain on another device</button>');
+    $('infoInvite').onclick = () => shareSquad();
+    $('restoreCaptain').onclick = () => {
+        sheet('Use captain code','<p>Paste the private code from Captain on your original browser.</p>'+
+            '<form id="claim"><label class="nickname"><input id="code" aria-label="Captain code" type="password" placeholder="Captain code" autocomplete="off" required></label>'+
+            '<button id="claimBtn" class="primary">Restore access</button><div role="alert" id="claimError" class="note error"></div></form>');
+        $('claim').onsubmit = async e => {
+            e.preventDefault();
+            const code = $('code').value.trim();
+            const btn = $('claimBtn'), errorNode = $('claimError');
+            btn.disabled = true;
+            try {
+                if (!codePattern.test(code)) throw Error('Check the captain code.');
+                const data = await api('read',{captain:code});
+                if (!data.isCaptain) throw Error('That code doesn’t match this squad.');
+                if (!remember(captainKey,code)) throw Error('Enable browser storage to keep access.');
+                captainCode = code;
+                if (btn.isConnected) closeSheet();
+                await refresh();
+                notice('Captain access restored.');
+            } catch (err) {
+                errorNode.textContent = failure(err);
+                errorNode.classList.add('show');
+            } finally { btn.disabled = false; }
+        };
+    };
+}
+$('captain').onclick = captainSettings;
+
+let device=readDevice(editKey);
+if(!codePattern.test(device))device=secret();
+const persisted=!onHome&&(original||validSquad(squadId))&&remember(editKey,device);
 let now=new Date(),start=weekStart(now),monday=start,solar={},days=[],players=[],matches=[],ranges={},drive=false,exceptions=new Set();
 let pending=false,dirty=false,loaded=false,counter=0,failed=false;
 const myVote=()=>players.find(p=>p.mine);
 const openDays=()=>days.filter(openDay);
 const selected=()=>openDays().filter(d=>ranges[d.key]);
 const driveDates=()=>Object.keys(ranges).filter(d=>drive&&!exceptions.has(d));
-const pollLink=()=>location.origin+location.pathname.replace(/index\.html$/,'');
 function notice(text='',error=false){
  $('status').textContent=text;
  $('status').className='note'+(text?' show':'')+(error?' error':'');
@@ -337,7 +622,10 @@ $('sheet').addEventListener('click',e=>{if(e.target===$('sheet')){const r=e.targ
 function change(){dirty=true;notice();render()}
 function calc(){
  days=buildDays(now,solar,monday);
- matches=bestMatches(days,players);
+ const available=days.filter(d=>!games.some(g=>g.date===d.key));
+ // Keep every proposed finish inside both the forecast and the server's daylight estimate.
+ const safeDays=available.map(d=>({...d,set:Math.min(d.set,estimatedSunset(d.key))}));
+ matches=bestMatches(safeDays,players).slice(0,GOAL-games.length);
 }
 function render(){
  calc();
@@ -345,8 +633,9 @@ function render(){
  const next=monday!==start;
  $('sun').textContent='Sunset '+time(solar[today]||estimatedSunset(today));
  $('source').textContent=solar[today]?'Sunset by Open-Meteo':'Estimated sunset';
- $('title').textContent=next?'Football next week?':'Football this week?';
- $('switch').innerHTML=next?svg('m15 6-6 6 6 6'):forward;
+ if(onHome)return;
+ $('title').textContent=next?'Next week':'This week';
+ $('switch').innerHTML=next?svg('m15 6-6 6 6 6')+' This week':'Next week '+forward;
  $('switch').title=next?'This week':'Next week';
  $('switch').setAttribute('aria-label',$('switch').title);
  $('switch').disabled=pending;
@@ -367,11 +656,13 @@ function render(){
  $('drive').querySelector('span').textContent=drive?'Driving ✓':'I can drive';
  $('driveDays').innerHTML=drive&&chosen.length>1?'Driving on '+chosen.map(d=>'<button type="button" data-car="'+d.key+'" aria-pressed="'+!exceptions.has(d.key)+'">'+d.weekday+'</button>').join(''):'';
  $('submit').disabled=pending||(!loaded&&!failed);
- $('submit').innerHTML=pending?'Saving…':!loaded&&failed?'Retry connection':myVote()&&!dirty?check+' Voted · See results':myVote()?'Update vote':'Vote';
- $('summary').innerHTML=matches.slice(0,GOAL).map((m,i)=>{
+ $('submit').innerHTML=pending?'Saving…':!loaded&&failed?'Retry connection':myVote()&&!dirty?check+' Voted · See votes':myVote()?'Update vote':'Vote';
+ drawPlan();
+ const canConfirm = isCaptain && matches.some(m=>tier(m)>0);
+ $('summary').innerHTML=(matches.length?'<div class="label">Best times'+(canConfirm?' · Tap to confirm':'')+'</div>':'')+matches.map((m,i)=>{
   const level=tier(m);
   const label=level===2?'Premium':level===1?'Backup':m.names.length<QUORUM?(QUORUM-m.names.length)+' short':(CARS-m.drivers.length)+' car'+(m.drivers.length===1?'':'s')+' short';
-  return '<button class="result" data-result="'+i+'"><span>'+m.day.weekday+' · '+time(m.from,false)+' – '+time(m.to)+'<small>'+m.names.length+' player'+(m.names.length===1?'':'s')+' · '+m.drivers.length+' car'+(m.drivers.length===1?'':'s')+'</small></span><span class="tag '+(level===2?'best':level===1?'backup':'')+'">'+label+'</span>'+forward+'</button>';
+  return '<button class="result" data-result="'+i+'"><span>'+m.day.weekday+' '+m.day.date+' · '+time(m.from,false)+' – '+time(m.to)+'<small>'+m.names.length+' player'+(m.names.length===1?'':'s')+' · '+m.drivers.length+' car'+(m.drivers.length===1?'':'s')+'</small></span><span class="tag '+(level===2?'best':level===1?'backup':'')+'">'+label+'</span>'+forward+'</button>';
  }).join('');
 }
 $('options').onclick=e=>{
@@ -411,15 +702,67 @@ function showTimes(){
  draw();
 }
 $('timing').onclick=showTimes;
-function showResults(i){
- const m=matches[i];
- if(!m)return;
- const left=Math.max(0,QUORUM-m.names.length),cars=Math.max(0,CARS-m.drivers.length);
- const needed=[left?left+' more player'+(left===1?'':'s'):'',cars?cars+' more car'+(cars===1?'':'s'):''].filter(Boolean).join(' and ');
- const other=players.filter(p=>p.schedule.days[m.day.key]&&!m.names.includes(p.name));
- sheet(names[m.day.index]+', '+m.day.month+' '+m.day.date,'<p>'+time(m.from)+' – '+time(m.to)+' · Sunset '+time(m.day.set)+'</p><b>Free together</b><p>'+m.names.map(esc).join(', ')+'</p><b>Driving</b><p>'+(m.drivers.map(esc).join(', ')||'No drivers yet')+'</p>'+(other.length?'<b>Different times</b><p>'+other.map(p=>esc(p.name)).join(', ')+'</p>':'')+'<small>'+(needed?'Need '+needed+' for a premium game.':'Premium game · 12+ players and at least two cars.')+'</small>');
+function confirmedMatch(g) {
+ const day=days.find(d=>d.key===g.date);
+ return {...g,day,...attendance(g,players)};
 }
-$('summary').onclick=e=>{const el=e.target.closest('[data-result]');if(el)showResults(+el.dataset.result)};
+function drawPlan() {
+ $('squadHelp').hidden = original || !loaded || !!players.length;
+ $('confirmed').innerHTML=games.map((g,i)=>{
+  const m=confirmedMatch(g);
+  const warning=tier(m)===0;
+  return '<button class="result" data-game="'+i+'"><span>'+m.day.weekday+', '+m.day.month+' '+m.day.date+
+   ' · '+time(g.from,false)+' – '+time(g.to)+'<small class="'+(warning?'warn':'')+'">'+
+   m.names.length+' players · '+m.drivers.length+' cars'+(warning?' · Check turnout':'')+
+   '</small></span><span class="tag">Confirmed</span>'+forward+'</button>';
+ }).join('')+(games.length?'<button id="planShare">'+svg('m21 3-7 18-4-8-8-4Z M10 13 21 3')+' Share plan</button>':'');
+}
+$('confirmed').onclick=e=>{
+ if(e.target.closest('#planShare'))return shareSquad(true);
+ const button=e.target.closest('[data-game]');
+ if(button&&!pending)showResults(confirmedMatch(games[+button.dataset.game]),true);
+};
+function showResults(m,confirmed=false){
+ if(!m || pending)return;
+ const other=players.filter(p=>p.schedule.days[m.day.key]&&!m.names.includes(p.name));
+ const slot={date:m.day.key,from:m.from,to:m.to};
+ const eligible=tier(m)>0;
+ let hint=eligible?(tier(m)===2?'Premium game':'Backup game'):'At least 8 players and 2 cars needed at the same time.';
+ if(confirmed)hint=eligible?'Confirmed by the captain.':'Turnout changed. Check with your squad before heading out.';
+ else if(!original && eligible&&!isCaptain)hint+=' · Waiting for the captain to confirm.';
+ const control=!isCaptain?'':confirmed?'<button class="aux" id="cancelGame">Cancel game</button>':
+  eligible?'<button class="primary" id="confirmGame">Confirm game</button>':'';
+ sheet(names[m.day.index]+', '+m.day.month+' '+m.day.date,
+  '<p>'+time(m.from)+' – '+time(m.to)+' · Sunset '+time(m.day.set)+'</p>'+
+  '<b>Free together</b><p>'+(m.names.map(esc).join(', ')||'No one available')+'</p>'+
+  '<b>Driving</b><p>'+(m.drivers.map(esc).join(', ')||'No drivers yet')+'</p>'+
+  (other.length?'<b>Different times</b><p>'+other.map(p=>esc(p.name)).join(', ')+'</p>':'')+
+  '<small>'+hint+'</small>'+control);
+ if($('confirmGame'))$('confirmGame').onclick=()=>decide('confirm',slot);
+ if($('cancelGame'))$('cancelGame').onclick=()=>{
+  sheet('Cancel this game?','<p>'+names[m.day.index]+', '+m.day.month+' '+m.day.date+' at '+time(m.from)+' will no longer be confirmed. Everyone’s votes stay.</p><button id="yesCancel" class="primary danger">Cancel game</button>');
+  $('yesCancel').onclick=()=>decide('cancel',slot);
+ };
+}
+$('summary').onclick=e=>{const el=e.target.closest('[data-result]');if(el)showResults(matches[+el.dataset.result])};
+async function decide(action,slot){
+ if(pending||!isCaptain)return;
+ pending=true;
+ ++counter;
+ closeSheet();
+ render();
+ try{
+  acceptPoll(await api(action,{slot}));
+  notice(action==='confirm'?'Game confirmed for your squad.':'Game cancelled. Votes kept.');
+  drawPlan();
+  if(action==='confirm')$('confirmed').scrollIntoView({block:'nearest'});
+ }catch(err){
+  notice(failure(err),true);
+ }finally{
+  pending=false;
+  render();
+ }
+}
 function roster(){
  const rows=players.map(p=>'<div class="details"><div><b>'+esc(p.name)+(p.mine?' (you)':'')+'</b><small>'+days.filter(d=>p.schedule.days[d.key]).map(d=>d.weekday+(p.schedule.cars.includes(d.key)?' 🚙':'')).join(' · ')+'</small></div></div>').join('');
  sheet('Who’s in?',(rows||'<p>No votes yet. Pick your days to get it started.</p>')+'<p>We pick the two best days with at least 30 minutes together. Aim for 12+ players and 2–3 cars. Eight to eleven with two cars works as a backup.</p>'+(myVote()?'<button class="aux" id="withdraw">Remove my vote</button>':''));
@@ -429,27 +772,14 @@ function roster(){
  };
 }
 $('votes').onclick=roster;
-$('share').onclick=()=>{
- if(demo){notice('Local preview only. Sharing becomes available after publishing.');return}
- const url=pollLink();
- sheet('Share poll','<label class="nickname"><input aria-label="Poll link" id="url" readonly value="'+esc(url)+'"></label><button class="primary" id="copy">Copy link</button><a class="link" target="_blank" rel="noreferrer" href="https://www.instagram.com/direct/inbox/">Open Instagram DMs</a>'+(navigator.share?'<button class="aux" id="send">Share via another app</button>':'')+'<small>Anyone with the link can see nicknames and votes. Use the same link every week.</small>');
- $('url').onclick=()=>$('url').select();
- $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('copy').textContent='Copied ✓'}catch{$('url').select();$('copy').textContent=document.execCommand('copy')?'Copied ✓':'Select and copy the link'}};
- if($('send'))$('send').onclick=()=>navigator.share({title:'BroCode',text:'Football this week? ⚽',url}).catch(()=>{});
-};
-async function api(action){
+async function api(action,options={}){
  const body={week:monday,key:device,action};
- if(action==='save'){body.name=$('name').value.trim();body.schedule={days:ranges,cars:driveDates()}}
- if(demo){
-  const key='preview-'+monday;
-  if(action==='save')remember(key,JSON.stringify([{name:body.name,schedule:body.schedule,mine:true}]));
-  if(action==='remove')remember(key,'[]');
-  return JSON.parse(readDevice(key)||'[]');
+ if(!original){
+  body.id=squadId;
+  if(captainCode)body.captain=captainCode;
  }
- const response=await fetch(await getEndpoint(),{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',body:JSON.stringify(body),signal:AbortSignal.timeout(10000)});
- const result=await response.json();
- if(!response.ok||!Array.isArray(result.players))throw new Error(result.error||'Couldn’t sync votes.');
- return result.players;
+ if(action==='save'){body.name=$('name').value.trim();body.schedule={days:ranges,cars:driveDates()}}
+ return requestPoll({...body,...options});
 }
 function restore(){
  const p=myVote();
@@ -466,14 +796,25 @@ async function refresh(){
  try{
   const data=await api('read');
   if(seq!==counter)return;
-  players=data;
-  if(!dirty)restore();
   if(failed)notice();
-  failed=false;loaded=true;render();
- }catch(e){if(seq===counter){failed=true;notice(failure(e),true);render()}}
+  acceptPoll(data);
+  if(!dirty)restore();
+  render();
+ }catch(e){
+  if(seq!==counter)return;
+  failed=true;
+  notice(failure(e),true);
+  if(firstVisit){
+   $('waitTitle').textContent='Couldn’t open this squad';
+   $('waitMessage').textContent=failure(e);
+   $('retry').hidden=false;
+   $('retry').onclick=refresh;
+  }
+  render();
+ }
 }
 function switchWeek(week){
- monday=week;players=[];loaded=false;failed=false;dirty=false;
+ monday=week;players=[];games=[];loaded=false;failed=false;dirty=false;
  restore();notice();render();refresh();
 }
 $('switch').onclick=()=>{
@@ -493,9 +834,9 @@ async function save(remove=false){
  ++counter;pending=true;notice();render();
  $('name').disabled=true;$('timing').disabled=true;$('votes').disabled=true;
  try{
-  players=await api(remove?'remove':'save');
+  acceptPoll(await api(remove?'remove':'save'));
   if(!remove)remember('name',$('name').value.trim());
-  loaded=true;failed=false;restore();
+  restore();
   notice(remove?'Vote removed.':!persisted?'Keep this tab open to edit your vote.':'');
  }catch(e){notice(failure(e),true)}
  finally{pending=false;$('name').disabled=false;$('timing').disabled=false;$('votes').disabled=false;render()}
@@ -514,8 +855,23 @@ function tick(){
  if(date!==clock(now).key)loadSun();
  refresh();
 }
-if(demo){$('source').parentElement.textContent='Local preview · Votes stay on this device';$('share').hidden=true;$('share').style.display='none'}
-render();refresh();loadSun();setInterval(tick,30000);document.addEventListener('visibilitychange',tick);
+if(onHome){
+ home();
+}else{
+ $('nav').hidden=false;
+ if(!original&&!validSquad(squadId)){
+  $('waitTitle').textContent='Incomplete invite';
+  $('waitMessage').textContent='Ask your squad for the full link.';
+ }else{
+  if(params.get('week')===offset(start,7))monday=params.get('week');
+  refresh();
+  setInterval(tick,30000);
+  document.addEventListener('visibilitychange',tick);
+  window.addEventListener('pageshow',e=>{if(e.persisted)tick()});
+ }
+}
+render();
+loadSun();
 
 </script>
 </body>
